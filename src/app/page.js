@@ -1,6 +1,6 @@
 import Link from "next/link";
-import Navigation from "./components/Navigation";
-import Logo from "./components/Logo";
+import Navigation from "./_components/Navigation";
+import Logo from "./_components/Logo";
 
 export default function Page() {
   return (
