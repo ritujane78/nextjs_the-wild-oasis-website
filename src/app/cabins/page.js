@@ -1,16 +1,17 @@
+import CabinList from "../_components/CabinList";
+import { Suspense } from "react";
+
 export const metadata = {
-    title: "Cabins"
-}
+  title: "Cabins",
+};
 
 export default function Page() {
-  // CHANGE
-  const cabins = [];
-
   return (
     <div>
       <h1 className="text-4xl mb-5 text-accent-400 font-medium">
         Our Luxury Cabins
       </h1>
+
       <p className="text-primary-200 text-lg mb-10">
         Cozy yet luxurious cabins, located right in the heart of the Italian
         Dolomites. Imagine waking up to beautiful mountain views, spending your
@@ -20,13 +21,9 @@ export default function Page() {
         to paradise.
       </p>
 
-      {/* {cabins.length > 0 && (
-        <div className="grid sm:grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 xl:gap-14">
-          {cabins.map((cabin) => (
-            <CabinCard cabin={cabin} key={cabin.id} />
-          ))}
-        </div> */}
-      {/* )} */}
+      <Suspense fallback={<p>Loading cabins...</p>}>
+        <CabinList />
+      </Suspense>
     </div>
   );
 }
