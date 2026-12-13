@@ -3,8 +3,6 @@ import { getCabins } from "../_lib/data-service";
 
 export default async function CabinList() {
   const cabins = await getCabins();
-  console.log("====================")
-  console.log(cabins);
 
   return (
     cabins.length > 0 && (
