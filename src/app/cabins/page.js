@@ -1,12 +1,13 @@
-import CabinList from "../_components/CabinList";
 import { Suspense } from "react";
 import Spinner from "../_components/Spinner";
+import Filter from "../_components/Filter";
+import CabinResults from "../_components/CabinResults";
 
 export const metadata = {
   title: "Cabins",
 };
 
-export default function Page() {
+export default function Page({ searchParams }) {
   return (
     <div>
       <h1 className="text-4xl mb-5 text-accent-400 font-medium">
@@ -22,15 +23,23 @@ export default function Page() {
         Welcome to paradise.
       </p>
 
+      <div className="flex justify-end mb-9">
+        <Suspense fallback={<div>Loading filters...</div>}>
+          <Filter />
+        </Suspense>
+      </div>
+
       <Suspense
         fallback={
           <div className="grid items-center justify-center">
             <Spinner />
-            <p className="text-xl text-primary-200">Loading cabin data...</p>
+            <p className="text-xl text-primary-200">
+              Loading cabin data...
+            </p>
           </div>
-        }
+        } 
       >
-        <CabinList />
+        <CabinResults searchParams={searchParams} />
       </Suspense>
     </div>
   );
