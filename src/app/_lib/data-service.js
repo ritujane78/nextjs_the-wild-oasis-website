@@ -137,17 +137,62 @@ export async function getSettings() {
   return data;
 }
 
+
+
 export async function getCountries() {
+  'use cache';
+
   try {
-    const res = await fetch(
-      'https://restcountries.com/v2/all?fields=name,flag'
-    );
-    const countries = await res.json();
-    return countries;
-  } catch {
+    const API_KEY = process.env.REST_COUNTRIES_API_KEY;
+
+    if (!API_KEY) {
+      throw new Error('Rest Countries API key is missing');
+    }
+
+    const countries = [];
+    let offset = 0;
+    const limit = 100;
+    let hasMore = true;
+
+    while (hasMore) {
+      const res = await fetch(
+        `https://api.restcountries.com/countries/v5?limit=${limit}&offset=${offset}&response_fields=names.common,flag.emoji`,
+        {
+          headers: {
+            Authorization: `Bearer ${API_KEY}`,
+          },
+        }
+      );
+
+      if (!res.ok) {
+        throw new Error(`Countries API error: ${res.status}`);
+      }
+
+      const result = await res.json();
+
+      if (result.errors?.length || !result.data?.objects) {
+        throw new Error(
+          result.errors?.[0]?.message || 'Invalid countries response'
+        );
+      }
+
+      countries.push(
+        ...result.data.objects.map((country) => ({
+          name: country.names.common,
+          flag: country.flag.emoji,
+        }))
+      );
+
+      hasMore = result.data.meta.more;
+      offset += limit;
+    }
+    return countries.sort((a, b) => a.name.localeCompare(b.name));
+  } catch (error) {
+    console.error('getCountries:', error);
     throw new Error('Could not fetch countries');
   }
 }
+
 
 /////////////
 // CREATE
