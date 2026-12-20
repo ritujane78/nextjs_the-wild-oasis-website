@@ -8,7 +8,7 @@ async function Reservation({ cabin }) {
     getBookedDatesByCabinId(cabin.id),
   ]);
   return (
-    <div className="grid grid-cols-2 border border-primary-800 min-h-[400px]">
+    <div className="grid grid-cols-2 border ml-1 gap-4 border-primary-800 min-h-[300px]">
       <DateSelector
         settings={settings}
         bookedDates={bookedDates}

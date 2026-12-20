@@ -2,8 +2,6 @@ import { Suspense } from "react";
 import Spinner from "../_components/Spinner";
 import Filter from "../_components/Filter";
 import CabinResults from "../_components/CabinResults";
-import DateSelector from "../_components/DateSelector";
-import ReservationForm from "../_components/ReservationForm";
 
 export const metadata = {
   title: "Cabins",

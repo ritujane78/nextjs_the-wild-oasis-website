@@ -61,3 +61,18 @@
   --rdp-background-color: theme('colors.accent.600') !important;
   margin: 0 !important;
 }
+.date-picker .rdp-months {
+  display: flex !important;
+  flex-direction: row !important;
+  gap:1rem;
+  justify-content: center;
+}
+
+.date-picker .rdp-month {
+  flex: 1;
+  margin-left: 2px;
+  min-width: 0;
+}
+.rdp-month_caption{
+  margin-left: 50px! important;
+}
