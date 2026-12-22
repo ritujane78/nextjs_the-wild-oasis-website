@@ -51,7 +51,7 @@ export const getCabins = async function () {
   return data;
 };
 
-// Guests are uniquely identified by their email address
+// GET GUEST
 export async function getGuest(email) {
   const { data, error } = await supabase
     .from('guests')
@@ -59,7 +59,29 @@ export async function getGuest(email) {
     .eq('email', email)
     .single();
 
-  // No error here! We handle the possibility of no guest in the sign in callback
+
+  if (error) {
+    console.error('getGuest error:', error);
+    throw new Error('Guest could not be fetched');
+  }
+
+  return data;
+}
+
+
+// CREATE GUEST
+export async function createGuest(newGuest) {
+  const { data, error } = await supabase
+    .from('guests')
+    .insert([newGuest])
+    .select()
+    .single();
+
+  if (error) {
+    console.error('createGuest error:', error);
+    throw new Error('Guest could not be created');
+  }
+
   return data;
 }
 
@@ -193,20 +215,6 @@ export async function getCountries() {
   }
 }
 
-
-/////////////
-// CREATE
-
-export async function createGuest(newGuest) {
-  const { data, error } = await supabase.from('guests').insert([newGuest]);
-
-  if (error) {
-    console.error(error);
-    throw new Error('Guest could not be created');
-  }
-
-  return data;
-}
 
 export async function createBooking(newBooking) {
   const { data, error } = await supabase
