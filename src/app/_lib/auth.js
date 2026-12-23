@@ -5,38 +5,50 @@ import { createGuest, getGuest } from "./data-service";
 const authConfig = {
   providers: [
     Google({
-  clientId: process.env.AUTH_GOOGLE_ID,
-  clientSecret: process.env.AUTH_GOOGLE_SECRET,
-  authorization: {
-    params: {
-      scope: "openid email profile",
-    },
-  },
-}),
+      clientId: process.env.AUTH_GOOGLE_ID,
+      clientSecret: process.env.AUTH_GOOGLE_SECRET,
+      authorization: {
+        params: {
+          scope: "openid email profile",
+        },
+      },
+    }),
   ],
+
   callbacks: {
-    authorized({ auth, request }) {
+    authorized({ auth }) {
       return !!auth?.user;
     },
-    async signIn({ user, account, profile }) {
+
+    async signIn({ user }) {
       try {
         const existingGuest = await getGuest(user.email);
 
-        if (!existingGuest)
-          await createGuest({ email: user.email, fullName: user.name });
+        if (!existingGuest) {
+          await createGuest({
+            email: user.email,
+            fullName: user.name,
+          });
+        }
 
         return true;
-      } catch {
+      } catch (error) {
+        console.error("SIGN-IN ERROR:", error);
         return false;
       }
     },
-    async session({session, user}){
-        const guest = await getGuest(session.user.email);
 
+    async session({ session }) {
+      const guest = await getGuest(session.user.email);
+
+      if (guest) {
         session.user.guestId = guest.id;
-        return session;
-    }
+      }
+
+      return session;
+    },
   },
+
   pages: {
     signIn: "/login",
   },
